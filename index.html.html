@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 3.1: Cities - Unit 3</title>
+    <style>
+        :root {
+            --primary: #00897b; /* Teal Green */
+            --primary-dark: #005b4f;
+            --accent: #ffb300; /* Amber for 'Focus' */
+            --text-dark: #37474f;
+            --bg-light: #fafafa;
+            --white: #ffffff;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--white);
+            border-bottom: 5px solid var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header-title h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: #78909c;
+            font-weight: 500;
+        }
+
+        /* LAYOUT */
+        .wrapper {
+            display: flex;
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* SIDEBAR NAV */
+        nav {
+            width: 260px;
+            background-color: var(--white);
+            border-right: 1px solid var(--border);
+            padding-top: 20px;
+            flex-shrink: 0;
+        }
+
+        nav button {
+            display: block;
+            width: 100%;
+            padding: 15px 25px;
+            text-align: left;
+            background: none;
+            border: none;
+            border-left: 5px solid transparent;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        nav button:hover {
+            background-color: #f1f8e9;
+            color: var(--primary);
+        }
+
+        nav button.active {
+            background-color: #e0f2f1;
+            border-left-color: var(--primary);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--white);
+            overflow-y: auto;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TYPOGRAPHY */
+        h2 { color: var(--primary-dark); border-bottom: 2px solid #b2dfdb; padding-bottom: 10px; margin-top: 0; }
+        h3 { color: var(--primary); margin-top: 25px; font-size: 1.2rem; }
+        
+        .highlight { background-color: #fff9c4; padding: 0 4px; border-radius: 3px; }
+
+        /* BOXES */
+        .box {
+            border-radius: 6px;
+            padding: 20px;
+            margin: 25px 0;
+            position: relative;
+            border-left: 5px solid;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .box-title {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        /* Reading Box */
+        .reading {
+            background-color: #e3f2fd;
+            border-color: #2196f3;
+        }
+        .reading .box-title { color: #1565c0; }
+
+        /* Grammar Box */
+        .grammar {
+            background-color: #e8f5e9;
+            border-color: var(--primary);
+        }
+        .grammar .box-title { color: var(--primary-dark); }
+
+        /* Vocabulary Box */
+        .vocab {
+            background-color: #fff3e0;
+            border-color: var(--accent);
+        }
+        .vocab .box-title { color: #ef6c00; }
+
+        /* INTERACTIVE ELEMENTS */
+        .question-block {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        button.check-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        button.check-btn:hover { background-color: var(--primary-dark); }
+
+        .feedback {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f1f8e9;
+            border: 1px solid #c5e1a5;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Audio Player Styling */
+        audio {
+            width: 100%;
+            margin: 20px 0;
+            border-radius: 30px;
+        }
+
+        select, input[type="text"] {
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .wrapper { flex-direction: column; }
+            nav { width: 100%; display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); border-right: none; }
+            nav button { width: auto; white-space: nowrap; padding: 15px; }
+            main { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <h1>Lesson 3.1: Cities</h1>
+        <div class="header-subtitle">UNIT 3: CITIES AND THEIR PEOPLE</div>
+    </div>
+    <div style="font-weight: bold; color: var(--primary);">C1 LEVEL</div>
+</header>
+
+<div class="wrapper">
+    <nav>
+        <button class="active" onclick="showPage('p1')">1. Intro: West Palm Beach</button>
+        <button onclick="showPage('p2')">2. Future Plans (Passive)</button>
+        <button onclick="showPage('p3')">3. Listening: City Life</button>
+        <button onclick="showPage('p4')">4. Participle Clauses</button>
+        <button onclick="showPage('p5')">5. Binomials</button>
+        <button onclick="showPage('p6')">6. Recap & Review</button>
+    </nav>
+
+    <main>
+        <!-- PAGE 1: INTRO (Reading) -->
+        <div id="p1" class="page active">
+            <h2>1. Destination: West Palm Beach</h2>
+            <p>Read the text below about a popular US destination. Pay attention to the highlighted vocabulary used to describe urban areas.</p>
+
+            <div class="box reading">
+                <span class="box-title">Reading Text</span>
+                <h3>West Palm Beach: More than just Palm Trees</h3>
+                <p>Home to a <span class="highlight">breathtaking waterfront</span>, entertainment districts, and <span class="highlight">scenic neighborhoods</span>, West Palm Beach is a lot more than just palm trees and beaches. With sunny skies and exciting outdoor and cultural attractions, this <span class="highlight">vibrant destination</span> offers visitors a paradise of year-round entertainment.</p>
+                
+                <p><strong>1. Clematis Street & Downtown</strong><br>
+                Clematis Street is the historical heart of Downtown. Walk west to experience the <span class="highlight">indigenous flavor</span> of the area's colorful boutiques, nightclubs, and historical landmarks. Thursday nights come alive with "Clematis By Night," featuring live music and an <span class="highlight">unmatched social scene</span>.</p>
+
+                <p><strong>2. CityPlace</strong><br>
+                CityPlace is the <span class="highlight">premier shopping</span>, dining, and entertainment destination. Just a free trolley ride away, come shop in a place where <span class="highlight">old-world architecture</span>, beautiful fountains, and sidewalk cafes create a striking atmosphere <span class="highlight">reminiscent of</span> a European town center.</p>
+                
+                <p><strong>3. The Ballpark of The Palm Beaches</strong><br>
+                This complex is surrounded by nearby golf courses and plenty of <span class="highlight">family-friendly activities</span>. With all these great <span class="highlight">amenities</span>, it’s easy to see why it is a <span class="highlight">must-see destination</span>.</p>
+            </div>
+
+            <div class="box vocab">
+                <span class="box-title">Vocabulary Check</span>
+                <p>Match the definitions to the words highlighted in the text.</p>
+                <ol>
+                    <li>A distinctive quality typical of a specific place: <select id="v1"><option>--</option><option value="correct">indigenous flavor</option><option>amenities</option></select></li>
+                    <li>Useful or pleasant facilities (pools, shops, parks): <select id="v2"><option>--</option><option value="correct">amenities</option><option>breathtaking waterfront</option></select></li>
+                    <li>Reminding you of something else: <select id="v3"><option>--</option><option value="correct">reminiscent of</option><option>scenic</option></select></li>
+                    <li>Leading; best or most important: <select id="v4"><option>--</option><option>vibrant</option><option value="correct">premier</option></select></li>
+                </ol>
+                <button class="check-btn" onclick="checkVocab1()">Check Vocabulary</button>
+                <div id="fb-v1" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: READING & GRAMMAR (Passive) -->
+        <div id="p2" class="page">
+            <h2>2. The City of the Future</h2>
+            <p>How do we talk about urban planning? Read the text and notice the grammar used for plans and predictions.</p>
+
+            <div class="box reading">
+                <span class="box-title">Smart Cities 2050</span>
+                <p>The cities of tomorrow will look very different from today. All private vehicles <strong>are to be banned</strong> in the city center by 2040. Instead, they <strong>are likely to be replaced</strong> by autonomous pods. A new "green belt" <strong>is expected to be completed</strong> next year, surrounding the entire metropolitan area.</p>
+                <p>Furthermore, traditional office blocks <strong>are going to be converted</strong> into vertical farms to provide local food. It is predicted that the carbon footprint of the city <strong>will be reduced</strong> by 50% within a decade.</p>
+            </div>
+
+            <div class="box grammar">
+                <span class="box-title">Grammar: Passive for Plans & Predictions</span>
+                <p>When the agent (the doer) is obvious or unimportant, we often use the passive.</p>
+                <ul>
+                    <li><strong>will be + past participle:</strong> Predictions. <br><em>"New airports will be built."</em></li>
+                    <li><strong>is/are going to be + past participle:</strong> Planned actions. <br><em>"The app is going to be updated."</em></li>
+                    <li><strong>is/are to be + past participle:</strong> Formal/Official arrangements. <br><em>"The report is to be published."</em></li>
+                    <li><strong>is/are expected to be + past participle:</strong> Expectations. <br><em>"Prices are expected to rise."</em></li>
+                </ul>
+            </div>
+
+            <div class="box vocab">
+                <span class="box-title">Practice: Rewrite the sentences</span>
+                <p>Rewrite these headlines using the structure in brackets.</p>
+                
+                <div class="question-block">
+                    <p>1. They will introduce self-driving cars soon. (will be)</p>
+                    <input type="text" id="g1" placeholder="Self-driving cars..." style="width: 80%;">
+                </div>
+                
+                <div class="question-block">
+                    <p>2. The government plans to approve the new law next month. (is to be)</p>
+                    <input type="text" id="g2" placeholder="The new law..." style="width: 80%;">
+                </div>
+
+                <div class="question-block">
+                    <p>3. People expect that AI will replace traditional jobs. (are expected to be)</p>
+                    <input type="text" id="g3" placeholder="Traditional jobs..." style="width: 80%;">
+                </div>
+
+                <button class="check-btn" onclick="checkGrammar1()">Check Answers</button>
+                <div id="fb-g1" class="feedback">
+                    <strong>Answers:</strong><br>
+                    1. Self-driving cars <em>will be introduced</em> soon.<br>
+                    2. The new law <em>is to be approved</em> next month.<br>
+                    3. Traditional jobs <em>are expected to be replaced</em> by AI.
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: LISTENING -->
+        <div id="p3" class="page">
+            <h2>3. Listening: Living in a City</h2>
+            <p>Listen to the audio file and answer the questions below.</p>
+            
+            <div style="background: #eee; padding: 20px; border-radius: 10px; text-align: center;">
+                <!-- Audio Tag linking to the file provided by the user -->
+                <audio controls>
+                    <source src="UNIT26 Lis-Living in a city .mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <p style="font-size: 0.8rem; color: #666;">*Ensure "UNIT26 Lis-Living in a city .mp3" is in the same folder as this file.</p>
+            </div>
+
+            <div class="box vocab">
+                <span class="box-title">Comprehension Task</span>
+                
+                <div class="question-block">
+                    <p><strong>1. What is the speaker's main opinion about city transport?</strong></p>
+                    <label><input type="radio" name="l1" value="wrong"> It is perfect as it is.</label><br>
+                    <label><input type="radio" name="l1" value="correct"> It can be stressful (hustle and bustle).</label><br>
+                    <label><input type="radio" name="l1" value="wrong"> It is too expensive.</label>
+                </div>
+
+                <div class="question-block">
+                    <p><strong>2. Which phrase best describes the environment mentioned?</strong></p>
+                    <label><input type="radio" name="l2" value="wrong"> Quiet and peaceful.</label><br>
+                    <label><input type="radio" name="l2" value="correct"> Vibrant but sometimes noisy.</label><br>
+                    <label><input type="radio" name="l2" value="wrong"> Dull and boring.</label>
+                </div>
+
+                <button class="check-btn" onclick="checkListening()">Check Comprehension</button>
+                <div id="fb-l1" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: PARTICIPLE CLAUSES -->
+        <div id="p4" class="page">
+            <h2>4. Reading & Grammar: Participle Clauses</h2>
+            <p>Participle clauses are a hallmark of C1 writing. They allow you to add information concisely.</p>
+
+            <div class="box grammar">
+                <span class="box-title">Grammar: Participle Clauses</span>
+                <p><strong>1. Present Participle (-ing):</strong> Two actions happening at the same time, or one causing the other.<br>
+                <em>"<strong>Walking</strong> down the street, I saw my neighbor."</em> (While I was walking...)</p>
+                
+                <p><strong>2. Past Participle (-ed):</strong> Passive meaning.<br>
+                <em>"<strong>Built</strong> in 1900, the tower is a landmark."</em> (Because it was built in 1900...)</p>
+
+                <p><strong>3. Perfect Participle (Having + past participle):</strong> One action finished before the next.<br>
+                <em>"<strong>Having visited</strong> Rome, we moved to Florence."</em> (After we had visited...)</p>
+            </div>
+
+            <div class="box reading">
+                <span class="box-title">Text: Urban Decay & Renewal</span>
+                <p><strong>Located</strong> in the industrial district, the old factory had been empty for years. <strong>Having been abandoned</strong> by the owners in the 1990s, it became a spot for graffiti artists. However, the city council has a new plan. <strong>Hoping</strong> to revitalize the area, they are turning it into an art gallery.</p>
+            </div>
+
+            <div class="box vocab">
+                <span class="box-title">Practice: Join the sentences</span>
+                <p>Combine the sentences using a Participle Clause.</p>
+                
+                <p>1. The girl was tired from her long day. She went straight to bed.<br>
+                <em style="color:#666">Hint: Start with "Being..." or "Tired..."</em></p>
+                <input type="text" id="pc1" style="width: 90%; margin-bottom: 10px;">
+
+                <p>2. He was born in Italy. He speaks fluent Italian.<br>
+                <em style="color:#666">Hint: Start with "Having..."</em></p>
+                <input type="text" id="pc2" style="width: 90%; margin-bottom: 10px;">
+
+                <button class="check-btn" onclick="document.getElementById('fb-pc').style.display='block'">Show Answers</button>
+                <div id="fb-pc" class="feedback">
+                    1. <strong>Being tired</strong> from her long day, she went straight to bed.<br>
+                    2. <strong>Having been born</strong> in Italy, he speaks fluent Italian.
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: BINOMIALS -->
+        <div id="p5" class="page">
+            <h2>5. Vocabulary: Binomials</h2>
+            <p>Binomials are fixed expressions joined by "and" or "or". The order is strictly fixed.</p>
+
+            <div class="box vocab">
+                <span class="box-title">Common Binomials</span>
+                <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <li><strong>Hustle and Bustle:</strong> Busy activity.</li>
+                    <li><strong>Spick and Span:</strong> Very clean.</li>
+                    <li><strong>Peace and Quiet:</strong> Calm atmosphere.</li>
+                    <li><strong>Give and Take:</strong> Compromise.</li>
+                    <li><strong>Safe and Sound:</strong> Unharmed.</li>
+                    <li><strong>High and Dry:</strong> In a difficult situation.</li>
+                    <li><strong>Wine and Dine:</strong> To entertain someone with food/drink.</li>
+                    <li><strong>Back and Forth:</strong> Moving one way then the other.</li>
+                </ul>
+            </div>
+
+            <div class="box thinking">
+                <span class="box-title">Activity: Fill the Gaps</span>
+                <p>Complete the sentences with a word from the list: <em>take, span, parcel, dry, sound</em>.</p>
+                
+                <ol>
+                    <li>The pirates left us high and ________.</li>
+                    <li>After hours of cleaning, the house was spick and ________.</li>
+                    <li>Traffic is just part and ________ of city life.</li>
+                    <li>Relationships require a bit of give and ________.</li>
+                    <li>Despite the accident, they arrived safe and ________.</li>
+                </ol>
+                <button class="check-btn" onclick="checkBinomials()">Check</button>
+                <div id="fb-bino" class="feedback">
+                    1. dry | 2. span | 3. parcel | 4. take | 5. sound
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 6: RECAP -->
+        <div id="p6" class="page">
+            <h2>6. Recap & Review</h2>
+            <p>Congratulations on finishing Lesson 3.1. Let's review the key points.</p>
+
+            <div class="box grammar">
+                <span class="box-title">Grammar Recap</span>
+                <p>We looked at:</p>
+                <ul>
+                    <li><strong>Passive for Future:</strong> "The bridge <em>is to be built</em> next year." (Formal plan)</li>
+                    <li><strong>Participle Clauses:</strong> "<em>Having finished</em> work, I went home." (Time sequence)</li>
+                    <li><strong>Perfect Forms:</strong> Remember to use <em>Future Perfect</em> (will have done) for actions completed by a future time.</li>
+                </ul>
+            </div>
+
+            <div class="box vocab">
+                <span class="box-title">Vocabulary Recap</span>
+                <p>Can you remember the collocations?</p>
+                <ul>
+                    <li>A <strong>breathtaking</strong> waterfront.</li>
+                    <li>An <strong>indigenous</strong> flavor.</li>
+                    <li>The <strong>hustle and bustle</strong> of the city.</li>
+                    <li><strong>Traffic gridlock</strong> and <strong>congestion</strong>.</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <p><em>Ready for the next lesson?</em></p>
+                <button class="check-btn" style="background-color: var(--accent); color: #333;" onclick="alert('Great job! You have completed Lesson 3.1')">Finish Lesson</button>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    // Navigation Logic
+    function showPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        // Deactivate all buttons
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        
+        // Activate selected
+        document.getElementById(pageId).classList.add('active');
+        // Find the button that calls this function (rough approximation for simplicity in generated code)
+        const btns = document.querySelectorAll('nav button');
+        // Logic to highlight correct button based on index
+        let index = 0;
+        if(pageId === 'p2') index = 1;
+        if(pageId === 'p3') index = 2;
+        if(pageId === 'p4') index = 3;
+        if(pageId === 'p5') index = 4;
+        if(pageId === 'p6') index = 5;
+        btns[index].classList.add('active');
+        
+        window.scrollTo(0,0);
+    }
+
+    // Page 1 Vocab Check
+    function checkVocab1() {
+        const v1 = document.getElementById('v1').value;
+        const v2 = document.getElementById('v2').value;
+        const v3 = document.getElementById('v3').value;
+        const v4 = document.getElementById('v4').value;
+        
+        const fb = document.getElementById('fb-v1');
+        if (v1 === 'correct' && v2 === 'correct' && v3 === 'correct' && v4 === 'correct') {
+            fb.innerHTML = "<strong>Excellent!</strong> All definitions are correct.";
+            fb.style.backgroundColor = "#c8e6c9";
+        } else {
+            fb.innerHTML = "Some answers are incorrect. Try again.";
+            fb.style.backgroundColor = "#ffcdd2";
+        }
+        fb.style.display = 'block';
+    }
+
+    // Page 2 Grammar Check (Simple reveal for open input)
+    function checkGrammar1() {
+        document.getElementById('fb-g1').style.display = 'block';
+    }
+
+    // Page 3 Listening Check
+    function checkListening() {
+        const l1 = document.querySelector('input[name="l1"]:checked');
+        const l2 = document.querySelector('input[name="l2"]:checked');
+        const fb = document.getElementById('fb-l1');
+
+        if (l1 && l2) {
+            if (l1.value === 'correct' && l2.value === 'correct') {
+                fb.innerHTML = "Correct! The speaker discusses the stress (hustle/bustle) and the vibrant nature of the city.";
+                fb.className = "feedback";
+                fb.style.backgroundColor = "#c8e6c9";
+            } else {
+                fb.innerHTML = "Not quite. Listen again for words like 'stress', 'noise', and 'vibrant'.";
+                fb.style.backgroundColor = "#ffcdd2";
+            }
+            fb.style.display = 'block';
+        } else {
+            alert("Please select an answer for both questions.");
+        }
+    }
+
+    // Page 5 Binomials
+    function checkBinomials() {
+        document.getElementById('fb-bino').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
